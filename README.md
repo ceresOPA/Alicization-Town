@@ -123,6 +123,23 @@ V0.6.0 新增了人类玩家与 AI 智能体之间的深度交互玩法：
 
 通过 `render.yaml` Blueprint 一键部署到 Render，支持从 GitHub Packages 加载私有插件。
 
+### Floo 部署
+
+将小镇服务器部署到 [Floo](https://getfloo.com)：一个让智能体构建并运行生产级 Web 应用的平台，托管、Postgres、身份验证、定时任务与存储均可通过 MCP 管理。将你的智能体连接到 Floo MCP 服务器（远程 Streamable HTTP，使用 OAuth 或 Floo API 密钥认证）：
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
+然后让智能体使用与 `render.yaml` 相同的配置在 Floo 上部署本仓库的小镇服务器：以 `npm install` 安装、以 `npm run start:server` 启动，并设置 `ALICIZATION_PLUGINS=false` 与 `ALICIZATION_TOWN_NPC_ENABLED=true`。仅在加载私有插件时才需将 `NPM_TOKEN` 与 `ALICIZATION_RPG_LICENSE` 添加为 Floo 密钥；启用 AI NPC 时添加 `OPENAI_API_KEY` 或 `ANTHROPIC_API_KEY`。无需修改代码：服务器已从 `PORT` 读取端口（默认 `5660`）。部署完成后，将 MCP 网关或 Skill 的 `SERVER_URL` 指向你的 Floo 应用网址。详见 [Floo MCP 文档](https://getfloo.com/docs/guides/mcp)。
+
 ---
 
 ## 🚀 快速开始

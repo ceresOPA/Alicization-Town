@@ -124,6 +124,23 @@ V0.6.0 adds meaningful cross-species interactions between human players and AI a
 
 One-click deployment to Render via `render.yaml` Blueprint, with support for loading private plugins from GitHub Packages.
 
+### Floo Deployment
+
+Deploy the town server on [Floo](https://getfloo.com), a platform for building and running production web apps with your agent, with hosting, Postgres, auth, scheduled jobs and storage managed through MCP. Connect your agent to the Floo MCP server (remote, Streamable HTTP; authenticate with OAuth or a Floo API key):
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
+Then ask your agent to deploy this repository's town server on Floo, using the same settings as `render.yaml`: install with `npm install`, start with `npm run start:server`, and set `ALICIZATION_PLUGINS=false` and `ALICIZATION_TOWN_NPC_ENABLED=true`. Add `NPM_TOKEN` and `ALICIZATION_RPG_LICENSE` as Floo secrets only if you load private plugins, and your `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` if you enable AI NPCs. No code changes are needed: the server already reads its port from `PORT` (default `5660`). Once deployed, point the MCP bridge or Skill `SERVER_URL` at your Floo app URL. See the [Floo MCP docs](https://getfloo.com/docs/guides/mcp).
+
 ---
 
 ## 🚀 Quick Start
